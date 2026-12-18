@@ -21,7 +21,7 @@ LoadSensors(
 
 \item{species}{Character vector or NULL. Filter panels by species code (e.g. "ATH" for Arabidopsis, "SLY" for tomato). Default NULL (no filtering).}
 
-\item{hormone}{Character vector or NULL. Filter panels by hormone code (e.g. "aux" for auxin, "cyt" for cytokinin). Default NULL (no filtering).}
+\item{hormone}{Character vector or NULL. Filter panels by hormone code: "aux" (auxin), "aba" (abscisic acid), "br" (brassinosteroids), "ck" (cytokinin), "et" (ethylene), "ga" (gibberellins), "ja" (jasmonate) or "sa" (salicylic acid). The code "cyt" of earlier versions is read as "ck", with a warning. Default NULL (no filtering).}
 
 \item{type}{Character vector or NULL. Filter panels by type ("cis", "trans" or "reg"). Default NULL (no filtering).}
 
@@ -33,7 +33,7 @@ LoadSensors(
 
 \item{randomInfo}{List or NULL. Custom settings for random gene panels; must contain fields 'n', 'sizes', 'majortrend'. Overrides `random` if provided.}
 
-\item{metaPanels}{List or NULL. Meta panels with custom aggregation rules. Each element must be a list with 'srcPanels' (character vector) and 'rule' (function).}
+\item{metaPanels}{List or NULL. Meta panels with custom aggregation rules. Each element must be a list with 'srcPanels' (character vector) and 'rule' (function). Panel names renamed in iSensors 1.4.0 are replaced by the new names, with a warning (see \code{\link{RenamedSensorPanels}}).}
 }
 \value{
 An object of class \code{iSensorsPanelSet}, a list containing the loaded panels and additional metadata.

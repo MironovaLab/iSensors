@@ -1,0 +1,71 @@
+"old_name","new_name","change","note"
+"ATH-aux-reg-DR5-ARF1-up","ATH-aux-reg-DR5-ARF1","renamed",
+"ATH-aux-reg-DR5-ARF2-up","ATH-aux-reg-DR5-ARF2","renamed",
+"ATH-aux-reg-DR5-ARF3-up","ATH-aux-reg-DR5-ARF3","renamed",
+"ATH-aux-reg-DR5-ARF5-1-up","ATH-aux-reg-DR5-ARF5-1","renamed",
+"ATH-aux-reg-DR5-ARF5-2-up","ATH-aux-reg-DR5-ARF5-2","renamed",
+"ATH-aux-reg-DR5-ARF6-up","ATH-aux-reg-DR5-ARF6","renamed",
+"ATH-aux-reg-DR5-ARF8-up","ATH-aux-reg-DR5-ARF8","renamed",
+"ATH-aux-reg-DR5-TGTCNN-up","ATH-aux-reg-DR5-TGTCNN","renamed",
+"ATH-aux-reg-IR8-ARF1-up","ATH-aux-reg-IR8-ARF1","renamed",
+"ATH-aux-reg-IR8-ARF2-up","ATH-aux-reg-IR8-ARF2","renamed",
+"ATH-aux-reg-IR8-ARF3-up","ATH-aux-reg-IR8-ARF3","renamed",
+"ATH-aux-reg-IR8-ARF5-1-up","ATH-aux-reg-IR8-ARF5-1","renamed",
+"ATH-aux-reg-IR8-ARF5-2-up","ATH-aux-reg-IR8-ARF5-2","renamed",
+"ATH-aux-reg-IR8-ARF6-up","ATH-aux-reg-IR8-ARF6","renamed",
+"ATH-aux-reg-IR8-ARF8-up","ATH-aux-reg-IR8-ARF8","renamed",
+"ATH-aux-reg-IR8-TGTCNN-up","ATH-aux-reg-IR8-TGTCNN","renamed",
+"ATH-aux-reg-DR5-ARF1-down",,"removed","repressed reg panels were never evaluated"
+"ATH-aux-reg-DR5-ARF2-down",,"removed","repressed reg panels were never evaluated"
+"ATH-aux-reg-DR5-ARF3-down",,"removed","repressed reg panels were never evaluated"
+"ATH-aux-reg-DR5-ARF5-1-down",,"removed","repressed reg panels were never evaluated"
+"ATH-aux-reg-DR5-ARF5-2-down",,"removed","repressed reg panels were never evaluated"
+"ATH-aux-reg-DR5-ARF6-down",,"removed","repressed reg panels were never evaluated"
+"ATH-aux-reg-DR5-ARF8-down",,"removed","repressed reg panels were never evaluated"
+"ATH-aux-reg-DR5-TGTCNN-down",,"removed","repressed reg panels were never evaluated"
+"ATH-aux-reg-IR8-ARF1-down",,"removed","repressed reg panels were never evaluated"
+"ATH-aux-reg-IR8-ARF2-down",,"removed","repressed reg panels were never evaluated"
+"ATH-aux-reg-IR8-ARF3-down",,"removed","repressed reg panels were never evaluated"
+"ATH-aux-reg-IR8-ARF5-1-down",,"removed","repressed reg panels were never evaluated"
+"ATH-aux-reg-IR8-ARF5-2-down",,"removed","repressed reg panels were never evaluated"
+"ATH-aux-reg-IR8-ARF6-down",,"removed","repressed reg panels were never evaluated"
+"ATH-aux-reg-IR8-ARF8-down",,"removed","repressed reg panels were never evaluated"
+"ATH-aux-reg-IR8-TGTCNN-down",,"removed","repressed reg panels were never evaluated"
+"ATH-cyt-cis-ARR1-1","ATH-ck-cis-ARR1-1","renamed",
+"ATH-cyt-cis-ARR1-2","ATH-ck-cis-ARR1-2","renamed",
+"ATH-cyt-cis-ARR10-1","ATH-ck-cis-ARR10-1","renamed",
+"ATH-cyt-cis-ARR10-2","ATH-ck-cis-ARR10-2","renamed",
+"ATH-cyt-cis-ARR11","ATH-ck-cis-ARR11","renamed",
+"ATH-cyt-cis-ARR12","ATH-ck-cis-ARR12","renamed",
+"ATH-cyt-cis-ARR14","ATH-ck-cis-ARR14","renamed",
+"ATH-cyt-cis-ARR18","ATH-ck-cis-ARR18","renamed",
+"ATH-cyt-cis-ARR2","ATH-ck-cis-ARR2","renamed",
+"ATH-cyt-cis-RGATY","ATH-ck-cis-RGATY","renamed",
+"ATH-cyt-reg-ARR1-1up","ATH-ck-reg-ARR1-1","renamed",
+"ATH-cyt-reg-ARR1-2up","ATH-ck-reg-ARR1-2","renamed",
+"ATH-cyt-reg-ARR10-1up","ATH-ck-reg-ARR10-1","renamed",
+"ATH-cyt-reg-ARR10-2up","ATH-ck-reg-ARR10-2","renamed",
+"ATH-cyt-reg-ARR11up","ATH-ck-reg-ARR11","renamed",
+"ATH-cyt-reg-ARR12up","ATH-ck-reg-ARR12","renamed",
+"ATH-cyt-reg-ARR14up","ATH-ck-reg-ARR14","renamed",
+"ATH-cyt-reg-ARR18up","ATH-ck-reg-ARR18","renamed",
+"ATH-cyt-reg-ARR2up","ATH-ck-reg-ARR2","renamed",
+"ATH-cyt-reg-RGATYup","ATH-ck-reg-RGATY","renamed",
+"ATH-cyt-reg-ARR1-1down",,"removed","repressed reg panels were never evaluated"
+"ATH-cyt-reg-ARR1-2down",,"removed","repressed reg panels were never evaluated"
+"ATH-cyt-reg-ARR10-1down",,"removed","repressed reg panels were never evaluated"
+"ATH-cyt-reg-ARR10-2down",,"removed","repressed reg panels were never evaluated"
+"ATH-cyt-reg-ARR11down",,"removed","repressed reg panels were never evaluated"
+"ATH-cyt-reg-ARR12down",,"removed","repressed reg panels were never evaluated"
+"ATH-cyt-reg-ARR14down",,"removed","repressed reg panels were never evaluated"
+"ATH-cyt-reg-ARR18down",,"removed","repressed reg panels were never evaluated"
+"ATH-cyt-reg-ARR2down",,"removed","repressed reg panels were never evaluated"
+"ATH-cyt-reg-RGATYdown",,"removed","repressed reg panels were never evaluated"
+"ATH-aux-trans-PolarAuxinTransport","ATH-aux-trans-PAT","renamed",
+"ATH-aux-trans-Transport","ATH-aux-trans-transport","renamed",
+"ATH-aux-trans-Receptors","ATH-aux-trans-receptors","renamed",
+"ATH-aux-trans-Synthesis","ATH-aux-trans-synthesis","renamed",
+"ATH-cyt-trans-A-ARR","ATH-ck-trans-A-ARR","renamed",
+"ATH-cyt-trans-B-ARR","ATH-ck-trans-B-ARR","renamed",
+"ATH-cyt-trans-Synthesis","ATH-ck-trans-Biosynthesis","replaced","the new panel adds CYP735A1 and CYP735A2"
+"ATH-cyt-trans-Receptors","ATH-ck-trans-TwoComponent","replaced","the new panel leaves out AHK1, AHK5 and AHP6"

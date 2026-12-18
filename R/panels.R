@@ -36,10 +36,12 @@ filter_and_load_panels <- function(panelsDir, species = NULL, hormone = NULL, ty
       stop('No such "species" found in files')
     }
     if (!is.null(hormone) && !any(hormone %in% all_hormones)) {
-      stop('No such "hormone" found in files')
+      stop('No such "hormone" found in files; available: ',
+           paste(sort(all_hormones), collapse = ", "))
     }
     if (!is.null(type) && !any(type %in% all_types)) {
-      stop('No such "type" found in files')
+      stop('No such "type" found in files; available: ',
+           paste(sort(all_types), collapse = ", "))
     }
     
     panelFilesToGet <- sapply(strsplit(panelsFiles, name_delim), function(x) {
@@ -66,13 +68,13 @@ filter_and_load_panels <- function(panelsDir, species = NULL, hormone = NULL, ty
 #'
 #' @param setName Character. Name for the panel set to use.
 #' @param species Character vector or NULL. Filter panels by species code (e.g. "ATH" for Arabidopsis, "SLY" for tomato). Default NULL (no filtering).
-#' @param hormone Character vector or NULL. Filter panels by hormone code (e.g. "aux" for auxin, "cyt" for cytokinin). Default NULL (no filtering).
+#' @param hormone Character vector or NULL. Filter panels by hormone code: "aux" (auxin), "aba" (abscisic acid), "br" (brassinosteroids), "ck" (cytokinin), "et" (ethylene), "ga" (gibberellins), "ja" (jasmonate) or "sa" (salicylic acid). The code "cyt" of earlier versions is read as "ck", with a warning. Default NULL (no filtering).
 #' @param type Character vector or NULL. Filter panels by type ("cis", "trans" or "reg"). Default NULL (no filtering).
 #' @param defaultPanels Logical. Whether to include default panels from package data. Default TRUE.
 #' @param customPanels Logical. Whether to include custom panels from a local "iSensors/" folder. Default FALSE.
 #' @param random Logical. Whether to add random gene panels automatically. Default TRUE.
 #' @param randomInfo List or NULL. Custom settings for random gene panels; must contain fields 'n', 'sizes', 'majortrend'. Overrides `random` if provided.
-#' @param metaPanels List or NULL. Meta panels with custom aggregation rules. Each element must be a list with 'srcPanels' (character vector) and 'rule' (function).
+#' @param metaPanels List or NULL. Meta panels with custom aggregation rules. Each element must be a list with 'srcPanels' (character vector) and 'rule' (function). Panel names renamed in iSensors 1.4.0 are replaced by the new names, with a warning (see \code{\link{RenamedSensorPanels}}).
 #'
 #' @return An object of class \code{iSensorsPanelSet}, a list containing the loaded panels and additional metadata.
 #'
@@ -118,6 +120,7 @@ filter_and_load_panels <- function(panelsDir, species = NULL, hormone = NULL, ty
 LoadSensors <- function(setName, species = NULL, hormone = NULL, type = NULL,
                          defaultPanels = TRUE, customPanels = FALSE,
                          random = TRUE, randomInfo = NULL, metaPanels = NULL) {
+  hormone <- resolve_hormone(hormone)
   resultList <- list()
   if (defaultPanels) {
     defaultDir <- system.file("extdata/geneSensors", package = "iSensors")
@@ -151,6 +154,9 @@ LoadSensors <- function(setName, species = NULL, hormone = NULL, type = NULL,
   
   if (!is.null(metaPanels)) {
     check_metaPanels(metaPanels)
+    for (m in names(metaPanels)) {
+      metaPanels[[m]]$srcPanels <- resolve_panel_names(metaPanels[[m]]$srcPanels)
+    }
     additional$meta <- metaPanels
   }
   
@@ -211,14 +217,18 @@ ListSensorPanels <- function() {
 #' Loads a gene sensor panel by file name and prints a structured overview
 #' of its internal fields (optional).
 #'
-#' @param fileName Character. Name of the panel `.rda` file.
+#' @param fileName Character. Name of the panel `.rda` file. A panel name
+#'   renamed in iSensors 1.4.0 loads the renamed panel, with a warning (see
+#'   \code{\link{RenamedSensorPanels}}).
 #' @param verbose Logical. If TRUE (default), prints info to console; if FALSE, prints nothing.
 #'
 #' @return The loaded panel object.
 #'
 #' @export
 InspectSensorPanel <- function(fileName, verbose = TRUE) {
-  
+
+  fileName <- paste0(resolve_panel_names(sub("\\.rda$", "", fileName)), ".rda")
+
   # try default directory first
   defaultDir <- system.file("extdata/geneSensors", package = "iSensors")
   defaultPath <- file.path(defaultDir, fileName)

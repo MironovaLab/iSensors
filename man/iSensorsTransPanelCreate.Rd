@@ -29,7 +29,7 @@ The panel, a list of class \code{GenePanel}, invisibly.
 \description{
 The function receives a list of gene IDs as input (either as a vector or as a txt file), and the the corresponding trivial gene names in txt format (optional).
 The function generates a list of three items. The first is a list genes containing gene IDs. 
-The second is a data frame gene_metadata containing gene IDs and the corresponding short and full gene names. 
+The second is a data frame genes_metadata containing gene IDs and the corresponding short and full gene names.
 The third is a data frame panel_metadata containing the information about the species, gene panel type, gene panel description, creation date. 
 The function writes the panel to an object in the current environment and saves it as an rda file in the current working directory.
 }

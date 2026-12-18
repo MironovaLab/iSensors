@@ -31,7 +31,11 @@ iSensorsCisTransPanelCreate(
 
 \item{trivial_names_file}{List of trivial gene names as a .txt file. (optional)}
 
-\item{panel_type}{Type of panel. Could be cis, UP and DOWN.}
+\item{panel_type}{Type of panel: \code{"cis"} keeps all genes with a binding
+site in the promoter; \code{"UP"} or \code{"DOWN"} make a reg panel, keeping
+only those genes that are up- or down-regulated in the experiments of
+\code{deg_list}. The reg panels shipped with iSensors are up-regulated
+(\code{"UP"}) panels, named without a suffix (e.g. \code{ATH-aux-reg-DR5-TGTCNN}).}
 
 \item{transcriptomes_info}{Information about the used transcriptomes, written by the user.}
 }
@@ -44,7 +48,7 @@ Format for CisTrans panels is compatible with iSensors R package.
 The function receives (1) a set of promoters in FASTA format, (2) a positional probability matrix in Homer format, (3) a list of RNA-seq experiments with logFC and adjusted p-values for each gene (optional) and (4) the the corresponding trivial gene names in txt format (optional).
 The function generates a list of three items. 
 The first is a list genes containing gene IDs. 
-The second is a data frame gene_metadata containing gene IDs, recognized sites, coordinates of each site in the genome, location (forward or reverse strand) and distance of each site relative to the TSS, and the corresponding short and full gene names. 
+The second is a data frame genes_metadata containing gene IDs, recognized sites, coordinates of each site in the genome, location (forward or reverse strand) and distance of each site relative to the TSS, and the corresponding short and full gene names. 
 The third is a data frame panel_metadata containing the information about the species, gene panel type, gene panel description, creation date. 
 The function writes the panel as an rda file in the user_panels directory (and creates it if this directory doesn't exist).
 }
@@ -58,9 +62,10 @@ promoters_set = 'At_TAIR10_promoters.fas',
 ppm = 'ARF1.txt', panel_type = 'cis',  
 trivial_names_file = 'at_trivial.txt')
 
-# Arabidopsis thaliana, UP cis-trans panel.
+# Arabidopsis thaliana, reg panel: genes with the site that are up-regulated
+# in at least one experiment
 
-iSensorsCisTransPanelCreate(panel_name = 'cis-trans_panel',  
+iSensorsCisTransPanelCreate(panel_name = 'ATH-aux-reg-myMotif',
 species = 'Arabidopsis thaliana', 
 promoters_set = 'At_TAIR10_promoters.fas', 
 ppm = 'ARF1.txt', 

@@ -6,7 +6,7 @@
 #' The function receives (1) a set of promoters in FASTA format, (2) a positional probability matrix in Homer format, (3) a list of RNA-seq experiments with logFC and adjusted p-values for each gene (optional) and (4) the the corresponding trivial gene names in txt format (optional).
 #' The function generates a list of three items. 
 #' The first is a list genes containing gene IDs. 
-#' The second is a data frame gene_metadata containing gene IDs, recognized sites, coordinates of each site in the genome, location (forward or reverse strand) and distance of each site relative to the TSS, and the corresponding short and full gene names. 
+#' The second is a data frame genes_metadata containing gene IDs, recognized sites, coordinates of each site in the genome, location (forward or reverse strand) and distance of each site relative to the TSS, and the corresponding short and full gene names. 
 #' The third is a data frame panel_metadata containing the information about the species, gene panel type, gene panel description, creation date. 
 #' The function writes the panel as an rda file in the user_panels directory (and creates it if this directory doesn't exist).
 #' 
@@ -17,7 +17,11 @@
 #' @param deg_list Path to a file containing logFC and adjusted p-value information obtained from a set of transcriptomic experiments that determine the differential expression status of a gene.
 #' @param min_dataset_number The minimum number of transcriptomics experiments in which a gene is differentially expressed to be considered differentially expressed in the cis-trans panel. For example, if min_dataset_number = 1, then a gene must be differentially expressed in at least one experiment to be considered differentially expressed in the CisTrans panel.
 #' @param trivial_names_file List of trivial gene names as a .txt file. (optional)
-#' @param panel_type Type of panel. Could be cis, UP and DOWN.
+#' @param panel_type Type of panel: \code{"cis"} keeps all genes with a binding
+#'   site in the promoter; \code{"UP"} or \code{"DOWN"} make a reg panel, keeping
+#'   only those genes that are up- or down-regulated in the experiments of
+#'   \code{deg_list}. The reg panels shipped with iSensors are up-regulated
+#'   (\code{"UP"}) panels, named without a suffix (e.g. \code{ATH-aux-reg-DR5-TGTCNN}).
 #' @param transcriptomes_info 	Information about the used transcriptomes, written by the user.
 #' 
 #' @examples
@@ -30,9 +34,10 @@
 #' ppm = 'ARF1.txt', panel_type = 'cis',  
 #' trivial_names_file = 'at_trivial.txt')
 #' 
-#' # Arabidopsis thaliana, UP cis-trans panel.
-#' 
-#' iSensorsCisTransPanelCreate(panel_name = 'cis-trans_panel',  
+#' # Arabidopsis thaliana, reg panel: genes with the site that are up-regulated
+#' # in at least one experiment
+#'
+#' iSensorsCisTransPanelCreate(panel_name = 'ATH-aux-reg-myMotif',
 #' species = 'Arabidopsis thaliana', 
 #' promoters_set = 'At_TAIR10_promoters.fas', 
 #' ppm = 'ARF1.txt', 
@@ -416,13 +421,13 @@ iSensorsCisTransPanelCreate <- function(panel_name, species, promoters_set, ppm,
   {
     transcriptomes_info <- transcriptomes_info
     transcriptomes_info <- paste(transcriptomes_info, collapse = ",")
-    panel_type <- 'CisTrans'
+    panel_type <- 'reg'
   }
-  
+
   if(missing(deg_list))
   {
     transcriptomes_info <- 'None'
-    panel_type <- 'CisTrans'
+    panel_type <- 'cis'
   }
   
   panel_metadata <- data.frame(species_name, promoter_length, ppm_name, panel_type, transcriptomes_info, date_of_analysis)
@@ -459,7 +464,7 @@ iSensorsCisTransPanelCreate <- function(panel_name, species, promoters_set, ppm,
 #' @description 
 #' The function receives a list of gene IDs as input (either as a vector or as a txt file), and the the corresponding trivial gene names in txt format (optional).
 #' The function generates a list of three items. The first is a list genes containing gene IDs. 
-#' The second is a data frame gene_metadata containing gene IDs and the corresponding short and full gene names. 
+#' The second is a data frame genes_metadata containing gene IDs and the corresponding short and full gene names.
 #' The third is a data frame panel_metadata containing the information about the species, gene panel type, gene panel description, creation date. 
 #' The function writes the panel to an object in the current environment and saves it as an rda file in the current working directory.
 #' 
@@ -580,7 +585,7 @@ iSensorsTransPanelCreate <- function(panel_name, species, gene_list, trivial_nam
   genes <- genes_metadata$GeneID %>% unique()
   check_panel_size(genes, panel_name)
   date_of_analysis <- Sys.Date()
-  panel_type <- 'Trans'
+  panel_type <- 'trans'
   panel_description <- panel_description
   
   if(missing(species))

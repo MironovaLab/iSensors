@@ -12,3 +12,4 @@
 ^\.gitignore$
 ^\.gitattributes$
 ^\.Rproj\.user$
+^data-raw$

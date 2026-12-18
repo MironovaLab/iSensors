@@ -12,8 +12,10 @@ iSensors averages the expression of the panel genes and stores the scores as new
 assays of your Seurat object, ready for `FeaturePlot()`, `VlnPlot()` or
 comparisons between cell types.
 
-The package ships 676 ready-made panels for auxin and cytokinin in *Arabidopsis
-thaliana*, tomato and 98 other plant species, and lets you build your own.
+The package ships 682 ready-made panels: auxin panels for *Arabidopsis thaliana*,
+tomato and 98 other plant species, and *Arabidopsis* panels for cytokinin, abscisic
+acid, brassinosteroids, ethylene, gibberellins, jasmonate and salicylic acid. It
+also lets you build your own.
 
 - [Installation](#installation)
 - [Quick start](#quick-start)
@@ -105,7 +107,7 @@ Panel files are named `species-hormone-type-name`, for example
 | Filter | Values |
 |---|---|
 | `species` | species code, e.g. `ATH` (*Arabidopsis thaliana*), `SLY` (tomato), `OSA` (rice), `ZMA` (maize) |
-| `hormone` | `aux` (auxin), `cyt` (cytokinin) |
+| `hormone` | `aux` (auxin), `aba` (abscisic acid), `br` (brassinosteroids), `ck` (cytokinin), `et` (ethylene), `ga` (gibberellins), `ja` (jasmonate), `sa` (salicylic acid) |
 | `type` | `trans`, `cis` or `reg` |
 
 The three panel types:
@@ -114,22 +116,45 @@ The three panel types:
   or all auxin transporters.
 - **cis**: genes whose promoters contain the binding site of a response factor,
   e.g. DR5 or IR8 sites recognised by ARF1.
-- **reg**: cis genes that are also up- or down-regulated by the hormone in
-  transcriptome experiments (suffix `-up` or `-down`).
+- **reg**: cis genes that are also induced by the hormone in transcriptome
+  experiments.
 
 | Species | Hormone | trans | cis | reg |
 |---|---|---:|---:|---:|
-| *Arabidopsis thaliana* (`ATH`) | auxin | 8 | 17 | 32 |
-| *Arabidopsis thaliana* (`ATH`) | cytokinin | 4 | 10 | 20 |
+| *Arabidopsis thaliana* (`ATH`) | auxin | 8 | 17 | 16 |
+| *Arabidopsis thaliana* (`ATH`) | cytokinin | 6 | 10 | 10 |
+| *Arabidopsis thaliana* (`ATH`) | abscisic acid, brassinosteroids | 7 each | – | – |
+| *Arabidopsis thaliana* (`ATH`) | ethylene, gibberellins, jasmonate, salicylic acid | 4 each | – | – |
 | *Solanum lycopersicum* (`SLY`) | auxin | 6 | 18 | – |
 | 98 other species | auxin | 6 each* | – | – |
 
 \*ARF, IAA, PAT, receptors, synthesis and transport, where the gene family is
 annotated for the species.
 
-Arabidopsis trans panels: auxin `A-ARF`, `ARF`, `ConjugationDeconjugation`, `IAA`,
-`PolarAuxinTransport`, `Receptors`, `Synthesis`, `Transport`; cytokinin `A-ARR`,
-`B-ARR`, `Receptors`, `Synthesis`.
+Arabidopsis trans panels:
+
+| Hormone | Panels |
+|---|---|
+| auxin | `A-ARF`, `ARF`, `ConjugationDeconjugation`, `IAA`, `PAT`, `receptors`, `synthesis`, `transport` |
+| cytokinin | `A-ARR`, `B-ARR`, `Biosynthesis`, `CRF`, `Homeostasis`, `TwoComponent` |
+| abscisic acid | `Biosynthesis`, `Catabolism`, `Metabolism`, `Perception`, `Response`, `Signaling`, `Transport` |
+| brassinosteroids | `Biosynthesis`, `Homeostasis`, `NegativeSignaling`, `PositiveSignaling`, `TF`, `TF-induced`, `TF-repressed` |
+| ethylene | `Biosynthesis`, `NegativeRegulation`, `Perception`, `Signaling` |
+| gibberellins | `Biosynthesis`, `Catabolism`, `NegativeRegulation`, `Perception` |
+| jasmonate | `Biosynthesis`, `Extended-TF-Response`, `MYC-TF`, `Perception` |
+| salicylic acid | `Biosynthesis`, `Defense-Response`, `Signaling`, `TGA-TF` |
+
+The auxin panels were tested against genetic reporters and exogenous auxin; the
+panels for the other hormones were tested less thoroughly. Each panel's
+`panel_metadata` describes its genes.
+
+**Panel names changed in 1.4.0.** The repressed reg panels were removed, the
+induced ones lost their `-up` suffix, cytokinin panels use the code `ck` (was
+`cyt`) and the Arabidopsis auxin trans panels are named like those of the other
+species (`PolarAuxinTransport` is now `PAT`). `RenamedSensorPanels()` lists every
+old name and its replacement. Old names still work in `InspectSensorPanel()` and
+in meta panels, with a warning, but feature names in a Seurat object follow the
+new panel names.
 
 ```r
 ListSensorPanels()                          # all panel files
@@ -255,7 +280,8 @@ AT1G01030	NGA3	NGATHA3
 
 Scans promoters with a position weight matrix and keeps genes with a binding site
 (`panel_type = "cis"`), optionally only those up- or down-regulated in
-transcriptome experiments (`panel_type = "UP"` or `"DOWN"`).
+transcriptome experiments (`panel_type = "UP"` or `"DOWN"`, a reg panel). The
+shipped reg panels are `"UP"` panels.
 
 ```r
 # cis panel
@@ -267,7 +293,7 @@ iSensorsCisTransPanelCreate(panel_name = "ATH-aux-cis-myMotif",
                             trivial_names_file = "at_trivial.txt")
 
 # genes with the site that are up-regulated in at least one experiment
-iSensorsCisTransPanelCreate(panel_name = "ATH-aux-reg-myMotif-up",
+iSensorsCisTransPanelCreate(panel_name = "ATH-aux-reg-myMotif",
                             species = "Arabidopsis thaliana",
                             promoters_set = "At_TAIR10_promoters.fas",
                             ppm = "ARF1.txt",

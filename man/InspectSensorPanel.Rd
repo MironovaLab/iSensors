@@ -7,7 +7,9 @@
 InspectSensorPanel(fileName, verbose = TRUE)
 }
 \arguments{
-\item{fileName}{Character. Name of the panel `.rda` file.}
+\item{fileName}{Character. Name of the panel `.rda` file. A panel name
+renamed in iSensors 1.4.0 loads the renamed panel, with a warning (see
+\code{\link{RenamedSensorPanels}}).}
 
 \item{verbose}{Logical. If TRUE (default), prints info to console; if FALSE, prints nothing.}
 }

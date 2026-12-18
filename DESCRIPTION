@@ -1,7 +1,7 @@
 Package: iSensors
 Type: Package
 Title: Single-Cell Gene Panel Analysis Package
-Version: 1.3.0
+Version: 1.4.0
 Authors@R: 
     c(
       person("Maxim", "Rybakov", email = "m.al.rybakov@gmail.com", role = "aut"),
@@ -13,6 +13,8 @@ Description: The iSensors package provides tools for analyzing single-cell gene 
     using predefined and custom gene panels. It allows users to compute signaling activity 
     scores, manage gene panels, and perform various analyses on single-cell datasets.
 License: MIT
+Depends:
+    R (>= 3.5.0)
 Imports: 
     Seurat,
     stats,
@@ -28,5 +30,4 @@ Suggests:
     testthat,
     universalmotif
 Encoding: UTF-8
-LazyData: true
-RoxygenNote: 7.3.3
+Config/roxygen2/version: 8.0.0
